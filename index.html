@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 HUBs — Divisão Regional Centro-Sul SP · FDVP Mercado Pago</title>
+<style>
+  :root {
+    --bg:#060912; --card:#0b0f1e; --card2:#0e1426; --border:#1c2540;
+    --text:#dce6f5; --muted:#5e7199; --faint:#2a3555;
+    --mp:#0A0080; --cel:#55AFFF; --azul:#063361;
+    --am:#FFE600; --vd:#00A650; --verm:#E53E3E; --lj:#FF8C00;
+    --h01:#55AFFF; --h02:#FFE600; --h03:#00A650; --h04:#FF6B35;
+    --h05:#A855F7; --h06:#06B6D4; --h07:#F43F5E; --h08:#84CC16;
+    --h09:#FB923C; --h10:#E879F9;
+    --radius:8px; --transition:all .2s ease;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;font-size:14px;}
+
+  /* ── HEADER ── */
+  .header{background:linear-gradient(135deg,var(--mp) 0%,var(--azul) 55%,#0d1a30 100%);padding:18px 24px 0;border-bottom:2px solid rgba(255,230,0,.25);}
+  .header-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;max-width:1300px;margin:0 auto;}
+  .header-eyebrow{font-size:10px;color:var(--cel);letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-bottom:4px;}
+  .header-title{font-size:22px;font-weight:900;font-family:Georgia,serif;color:#fff;line-height:1.1;}
+  .header-sub{font-size:11px;color:#7a9fc0;margin-top:4px;}
+  .stat-chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .stat-chip{background:rgba(255,255,255,.08);border-radius:7px;padding:7px 13px;text-align:center;min-width:88px;}
+  .stat-chip .sv{font-size:17px;font-weight:900;margin-top:1px;}
+  .stat-chip .sl{font-size:9px;color:#8aa;text-transform:uppercase;letter-spacing:.5px;}
+  .tabs{display:flex;gap:4px;margin:14px auto 0;max-width:1300px;}
+  .tab-btn{background:transparent;border:1px solid #2a3555;border-radius:6px;padding:6px 16px;cursor:pointer;font-size:11px;font-weight:700;color:#6b7a9a;transition:var(--transition);}
+  .tab-btn.active{background:var(--am);color:#000;border-color:var(--am);}
+
+  /* ── LAYOUT ── */
+  .main{max-width:1300px;margin:0 auto;padding:16px;}
+  .tab-content{display:none;} .tab-content.active{display:block;}
+
+  /* ── HUB GRID ── */
+  .hub-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:14px;}
+  @media(max-width:900px){.hub-grid{grid-template-columns:repeat(2,1fr);}}
+  .hub-chip{border-radius:7px;padding:10px 11px;cursor:pointer;transition:var(--transition);border:1px solid var(--border);background:var(--card);}
+  .hub-chip.selected{box-shadow:0 0 0 2px var(--hub-cor);}
+  .hub-chip-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+  .hub-badge{width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#000;flex-shrink:0;}
+  .hub-chip-region{font-size:10px;font-weight:700;color:var(--text);margin-bottom:2px;}
+  .hub-chip-bairros{font-size:9px;color:var(--muted);}
+  .hub-chip-total{font-size:14px;font-weight:900;font-family:Georgia,serif;}
+  .hub-chip-meta{font-size:9px;margin-top:1px;}
+  .mini-bar-bg{height:3px;background:#1a2235;border-radius:2px;margin-top:5px;overflow:hidden;}
+  .mini-bar-fill{height:100%;border-radius:2px;transition:width .4s;}
+
+  /* ── DETAIL ── */
+  .detail-wrap{display:grid;grid-template-columns:220px 1fr;gap:12px;align-items:start;}
+  @media(max-width:900px){.detail-wrap{grid-template-columns:1fr;}}
+  .hub-list{display:flex;flex-direction:column;gap:6px;}
+  .hub-list-item{border-radius:7px;padding:10px 12px;cursor:pointer;transition:var(--transition);border:1px solid var(--border);background:var(--card);}
+  .hub-list-item.active{background:rgba(255,255,255,.04);}
+
+  /* ── HUB DETAIL PANEL ── */
+  .hub-panel{background:var(--card);border-radius:10px;overflow:hidden;}
+  .hub-panel-header{padding:16px 20px;border-bottom:1px solid var(--border);}
+  .hub-panel-header-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;}
+  .hub-name-block{display:flex;align-items:center;gap:10px;}
+  .hub-num{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:#000;flex-shrink:0;}
+  .hub-title{font-size:18px;font-weight:900;font-family:Georgia,serif;color:#fff;}
+  .hub-subtitle{font-size:11px;margin-top:2px;}
+  .hub-kpis{display:flex;gap:8px;flex-wrap:wrap;}
+  .hub-kpi{background:#0a0d14;border-radius:6px;padding:7px 12px;text-align:center;min-width:70px;}
+  .hub-kpi-v{font-size:16px;font-weight:900;}
+  .hub-kpi-l{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:1px;}
+
+  .hub-body{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;}
+  @media(max-width:1100px){.hub-body{grid-template-columns:1fr 1fr;}}
+  @media(max-width:700px){.hub-body{grid-template-columns:1fr;}}
+  .hub-col{padding:14px 16px;border-right:1px solid var(--border);}
+  .hub-col:last-child{border-right:none;}
+  .col-title{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--faint);}
+
+  /* bairros */
+  .bairro-row{margin-bottom:9px;}
+  .bairro-name-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;}
+  .bairro-name{font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;}
+  .split-tag{font-size:9px;padding:1px 5px;border-radius:3px;font-weight:700;}
+  .bairro-opp{font-size:12px;font-weight:800;}
+  .bairro-bar-row{display:flex;align-items:center;gap:6px;}
+  .split-note{font-size:9px;margin-top:2px;}
+
+  /* comercios */
+  .tag-list{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;}
+  .tag{font-size:9px;padding:2px 7px;border-radius:12px;font-weight:600;}
+  .tag.prio{border:1px solid;}
+  .info-block{background:#0a0d14;border-radius:6px;padding:8px 10px;margin-bottom:8px;}
+  .info-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+  .info-text{font-size:11px;color:var(--text);line-height:1.5;}
+  .ticket-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(0,166,80,.12);border:1px solid rgba(0,166,80,.3);border-radius:5px;padding:4px 9px;font-size:11px;font-weight:700;color:var(--vd);}
+  .densidade-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;padding:2px 7px;border-radius:10px;font-weight:700;margin-left:6px;}
+
+  /* perfil */
+  .perfil-card{background:#0a0d14;border-radius:7px;padding:10px 12px;margin-bottom:8px;}
+  .perfil-type{display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+  .perfil-type-icon{font-size:18px;}
+  .perfil-type-label{font-size:12px;font-weight:800;}
+  .perfil-list{list-style:none;}
+  .perfil-list li{font-size:10px;color:var(--text);padding:2px 0;display:flex;align-items:flex-start;gap:5px;line-height:1.4;}
+  .perfil-list li::before{content:"→";flex-shrink:0;margin-top:1px;}
+  .no-fit{margin-top:6px;padding-top:6px;border-top:1px solid var(--faint);}
+  .no-fit-label{font-size:9px;color:var(--verm);font-weight:700;margin-bottom:3px;text-transform:uppercase;}
+  .perfil-resumo{font-size:11px;color:#b0c0d8;line-height:1.5;font-style:italic;margin-top:4px;padding:6px 8px;background:rgba(255,255,255,.03);border-left:3px solid;}
+  .tpv-alvo{display:inline-flex;align-items:center;gap:4px;background:rgba(255,230,0,.1);border:1px solid rgba(255,230,0,.3);border-radius:4px;padding:3px 8px;font-size:10px;font-weight:700;color:var(--am);margin-top:6px;}
+
+  /* rotas */
+  .rota-row{display:flex;align-items:center;gap:6px;padding:4px 7px;border-radius:4px;margin-bottom:3px;background:#0d1020;border:1px solid var(--faint);}
+  .rota-row.split-rota{background:#1a1200;border-color:#3a2800;}
+  .rota-id{font-size:9px;font-family:monospace;padding:1px 5px;border-radius:3px;font-weight:700;flex-shrink:0;}
+  .rota-bairro{font-size:10px;flex:1;}
+  .rota-opp{font-size:10px;font-weight:700;flex-shrink:0;}
+  .sniper-bar{margin-top:8px;background:#1a1000;border:1px dashed rgba(255,230,0,.4);border-radius:6px;padding:7px 10px;display:flex;align-items:center;gap:6px;}
+
+  /* overview */
+  .overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-bottom:14px;}
+  .ov-card{background:var(--card);border-radius:8px;padding:13px 15px;border-top:2px solid;}
+  .ov-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+  .ov-val{font-size:24px;font-weight:900;font-family:Georgia,serif;margin:4px 0 2px;}
+  .ov-sub{font-size:10px;color:var(--muted);}
+  .compare-table{background:var(--card);border-radius:10px;padding:16px;margin-bottom:14px;border:1px solid var(--border);}
+  .compare-row{margin-bottom:10px;}
+  .compare-label{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:4px;}
+  .compare-bar-bg{position:relative;height:18px;background:#0d1020;border-radius:4px;overflow:hidden;}
+  .compare-bar-fill{position:absolute;left:0;top:0;height:100%;border-radius:4px;}
+  .compare-meta-line{position:absolute;top:0;bottom:0;width:1.5px;background:rgba(255,255,255,.2);z-index:2;}
+  .bairros-all-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:6px;}
+  .bairro-all-card{border-radius:5px;padding:6px 8px;border-left:3px solid;cursor:pointer;transition:var(--transition);}
+  .bairro-all-card:hover{filter:brightness(1.2);}
+
+  /* mapa */
+  .mapa-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;}
+  @media(max-width:900px){.mapa-wrap{grid-template-columns:1fr;}}
+  .mapa-box{background:var(--card);border-radius:10px;border:1px solid var(--border);overflow:hidden;}
+  .mapa-title{padding:10px 14px;border-bottom:1px solid var(--border);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+  .mapa-svg-wrap{position:relative;width:100%;padding-bottom:92%;}
+  .mapa-svg-wrap svg{position:absolute;inset:0;width:100%;height:100%;}
+  .mapa-legend{padding:8px 14px;border-top:1px solid var(--border);font-size:9px;color:var(--muted);}
+
+  /* footer */
+  .footer{border-top:1px solid var(--border);padding:10px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:10px;color:var(--muted);}
+
+  /* scrollbar */
+  ::-webkit-scrollbar{width:5px;} ::-webkit-scrollbar-track{background:#0a0e1a;}
+  ::-webkit-scrollbar-thumb{background:#1c2540;border-radius:3px;}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════════════════════════ -->
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="header-eyebrow">Supervisão Regional · Desenho Estratégico · FDVP Mercado Pago</div>
+      <div class="header-title">10 HUBs — Centro-Sul São Paulo</div>
+      <div class="header-sub">29 bairros · 90 rotas Exec 1/2 · 10 Snipers (Exec 3) · 100 executivos de campo</div>
+    </div>
+    <div class="stat-chips">
+      <div class="stat-chip"><div class="sl">Total Oportunidades</div><div class="sv" style="color:var(--am)">30.134</div></div>
+      <div class="stat-chip"><div class="sl">Meta por HUB</div><div class="sv" style="color:var(--cel)">3.013</div></div>
+      <div class="stat-chip"><div class="sl">Meta por Rota</div><div class="sv" style="color:var(--vd)">~335</div></div>
+      <div class="stat-chip"><div class="sl">Desvio Máx.</div><div class="sv" style="color:var(--vd)">±9,6%</div></div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('detalhe',this)">📋 HUBs e Rotas</button>
+    <button class="tab-btn" onclick="switchTab('visao',this)">📊 Visão Geral</button>
+    <button class="tab-btn" onclick="switchTab('mapa',this)">🗺️ Mapa</button>
+  </div>
+</div>
+
+<!-- ══ MAIN ════════════════════════════════════════════════════════════════ -->
+<div class="main">
+
+  <!-- ── TAB: DETALHE ─────────────────────────────────────────────────── -->
+  <div id="tab-detalhe" class="tab-content active">
+    <div class="detail-wrap">
+      <!-- Sidebar list -->
+      <div class="hub-list" id="hub-list"></div>
+      <!-- Detail panel -->
+      <div id="hub-panel"></div>
+    </div>
+  </div>
+
+  <!-- ── TAB: VISÃO GERAL ─────────────────────────────────────────────── -->
+  <div id="tab-visao" class="tab-content">
+    <div class="overview-grid">
+      <div class="ov-card" style="border-color:var(--am)"><div class="ov-label">Total Oportunidades</div><div class="ov-val" style="color:var(--am)">30.134</div><div class="ov-sub">29 bairros · Centro-Sul SP</div></div>
+      <div class="ov-card" style="border-color:var(--cel)"><div class="ov-label">HUBs Ativos</div><div class="ov-val" style="color:var(--cel)">10</div><div class="ov-sub">Territórios independentes</div></div>
+      <div class="ov-card" style="border-color:var(--vd)"><div class="ov-label">Total Executivos</div><div class="ov-val" style="color:var(--vd)">100</div><div class="ov-sub">10 TL + 90 Exec 1/2 + 10 Exec 3</div></div>
+      <div class="ov-card" style="border-color:var(--am)"><div class="ov-label">Meta por HUB</div><div class="ov-val" style="color:var(--am)">3.013</div><div class="ov-sub">Desvio máx. ±9,6%</div></div>
+      <div class="ov-card" style="border-color:var(--cel)"><div class="ov-label">Meta por Rota</div><div class="ov-val" style="color:var(--cel)">~335</div><div class="ov-sub">opp por executivo 1/2</div></div>
+      <div class="ov-card" style="border-color:var(--h05)"><div class="ov-label">HUB Mais Denso</div><div class="ov-val" style="color:var(--h05)">HUB 5</div><div class="ov-sub">Berrini/Brooklin · 3.235 opp</div></div>
+    </div>
+    <div class="compare-table">
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px">Distribuição por HUB — Comparativo</div>
+      <div id="compare-bars"></div>
+      <div style="font-size:9px;color:var(--muted);margin-top:8px"><span style="background:#ffffff12;padding:2px 7px;border-radius:3px">Linha branca = Meta Regional (3.013)</span></div>
+    </div>
+    <div class="compare-table">
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">Todos os Bairros — Atribuição por HUB</div>
+      <div class="bairros-all-grid" id="bairros-all-grid"></div>
+    </div>
+  </div>
+
+  <!-- ── TAB: MAPA ────────────────────────────────────────────────────── -->
+  <div id="tab-mapa" class="tab-content">
+    <div class="mapa-wrap">
+      <div class="mapa-box">
+        <div class="mapa-title">Mapa Esquemático — Centro-Sul SP</div>
+        <div class="mapa-svg-wrap"><svg id="mapa-svg" viewBox="0 0 100 92"></svg></div>
+        <div class="mapa-legend">Clique em um HUB para ver o detalhamento · Posições aproximadas</div>
+      </div>
+      <div>
+        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">HUB Selecionado</div>
+        <div id="mapa-detail"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <span>Mercado Pago · FDVP · Supervisão Regional · Centro-Sul SP · 2026</span>
+  <span id="footer-hubs"></span>
+</div>
+
+<!-- ══ DATA + LOGIC ═════════════════════════════════════════════════════════ -->
+<script>
+const TOTAL = 30134, META = 3013;
+const CORES = ['#55AFFF','#FFE600','#00A650','#FF6B35','#A855F7','#06B6D4','#F43F5E','#84CC16','#FB923C','#E879F9'];
+
+const HUBS = [
+  {
+    id:1, regiao:'Bela Vista / Jardins', desc:'Av. Paulista Leste · Bela Vista · Consolação', total:3006,
+    bairros:[{n:'Pamplona',o:2227,s:true},{n:'Jardins',o:387,s:false},{n:'Parque Ibirapuera',o:268,s:false},{n:'Alto De Pinheiros',o:124,s:false}],
+    com:{
+      principais:['Boutiques de moda e luxo','Restaurantes e cafés premium','Galerias de arte e design','Clínicas médicas e odontológicas','Hotéis e pousadas boutique','Coworkings e escritórios compartilhados','Bares e vida noturna','Lojas de decoração e objetos'],
+      prioridades:['Moda & Vestuário','Saúde & Clínicas','Gastronomia Premium','Design & Decoração'],
+      ticket:'R$ 40k – R$ 90k/mês',
+      perfil:'Comércio sofisticado com clientela A/B. Alto share de parcelado em moda e decoração. Sellers abertos a soluções financeiras consultivas e diferenciadas.',
+      densidade:'Alta'
+    },
+    tl:{
+      estilo:'Consultivo & Estratégico', icone:'🎩',
+      comp:['Comunicação executiva e postura refinada','Capacidade de desenvolver equipe para venda consultiva','Gestão e expansão de carteiras de alto valor','Conforto em ambiente cultural e diverso','Networking em ambientes sofisticados e eventos'],
+      nao:['Perfil muito operacional ou de volume puro','Dificuldade de desenvolver equipe para clientes exigentes'],
+      resumo:'TL que inspire sua equipe a vender valor, não preço. Precisa navegar em ambientes upscale e transformar executivos em consultores financeiros.'
+    },
+    exec:{
+      tipo:'Consultivo Upscale', icone:'🎩',
+      comp:['Apresentação impecável e postura profissional','Escuta ativa e diagnóstico de negócio','Foco em parcelado e soluções financeiras','Facilidade com decisores em ambientes premium','Não se intimida com objeções sofisticadas'],
+      nao:['Perfil muito agressivo ou transacional','Dificuldade de comunicação com público AB'],
+      tpv:'R$ 60k – R$ 120k+'
+    }
+  },
+  {
+    id:2, regiao:'Moema / Campo Belo', desc:'Moema · Campo Belo · Parque Ibirapuera Sul', total:2978,
+    bairros:[{n:'Moema',o:2030,s:true},{n:'Campo Belo',o:535,s:false},{n:'Vila Beatriz',o:340,s:false},{n:'Jardim Lusitânia',o:73,s:false}],
+    com:{
+      principais:['Pet shops e veterinárias premium','Clínicas e laboratórios de saúde','Restaurantes de cozinha contemporânea','Academias e estúdios de bem-estar','Salões de beleza e estética','Farmácias de manipulação','Lojas infantis e puericultura','Escola de idiomas e cursos'],
+      prioridades:['Saúde & Beleza','Alimentação & Gastronomia','Pets & Cuidados','Serviços Especializados'],
+      ticket:'R$ 35k – R$ 70k/mês',
+      perfil:'Bairro residencial upscale de alto padrão. Serviços voltados a famílias AB. Ticket médio relevante, especialmente em saúde, pets e gastronomia.',
+      densidade:'Média-Alta'
+    },
+    tl:{
+      estilo:'Relacional & Desenvolvedor', icone:'🤝',
+      comp:['Alta inteligência emocional e empatia','Foco no desenvolvimento individual de cada executivo','Gestão de relacionamentos de longo prazo','Capacidade de motivar equipe em território residencial','Paciência para ciclos de venda mais longos'],
+      nao:['Perfil muito focado em resultados de curto prazo','Baixa habilidade relacional ou de desenvolvimento de pessoas'],
+      resumo:'TL que equilibra cobrança de resultados com desenvolvimento humano. O território exige consistência e relacionamento, não velocidade.'
+    },
+    exec:{
+      tipo:'Relacional Consultivo', icone:'🤝',
+      comp:['Alta empatia e habilidade relacional','Construção de confiança ao longo do tempo','Prospecção ativa em comércios de serviços','Paciência com ciclos de decisão mais longos','Bom follow-up e pós-venda'],
+      nao:['Perfil impaciente ou transacional','Dificuldade com clientes que precisam de múltiplos contatos'],
+      tpv:'R$ 40k – R$ 80k'
+    }
+  },
+  {
+    id:3, regiao:'Itaim Bibi', desc:'Chácara Itaim · Viera de Morais · Vila Nova Conceição', total:3134,
+    bairros:[{n:'Chácara Itaim',o:1941,s:true},{n:'Viera De Morais',o:846,s:false},{n:'Vila Nova Conceição',o:347,s:false}],
+    com:{
+      principais:['Escritórios corporativos e sedes de empresas','Restaurantes e steakhouses executivos','Concessionárias e revendas premium','Academias e spas corporativos','Serviços de TI e consultoria','Coworkings e business centers','Lojas de moda executiva e alfaiatarias','Imobiliárias de alto padrão'],
+      prioridades:['Serviços Corporativos B2B','Gastronomia Executiva','Moda Business & Alfaiataria','Auto & Mobilidade Premium'],
+      ticket:'R$ 80k – R$ 250k/mês',
+      perfil:'Um dos hubs de maior potencial da região. Perfil predominantemente B2B com empresas de médio e grande porte. Sellers com TPV elevado e potencial direto para o Sniper.',
+      densidade:'Muito Alta'
+    },
+    tl:{
+      estilo:'B2B Estratégico & Alta Performance', icone:'💼',
+      comp:['Experiência sólida em venda B2B corporativa','Gestão de pipeline e forecast preciso','Capacidade de engajar executivos e diretores','Foco em qualidade de carteira e ticket médio alto','Conhecimento do ecossistema corporativo de SP'],
+      nao:['Perfil de varejo ou volume','Dificuldade de acesso e comunicação com C-Level'],
+      resumo:'TL com maior seniority da regional. Precisa gerir equipe de alto desempenho em ambiente corporativo denso, com foco em TPV 100k+ por seller.'
+    },
+    exec:{
+      tipo:'B2B Corporativo', icone:'💼',
+      comp:['Postura executiva e vocabulário corporativo','Habilidade de mapear organograma do cliente','Negociação de contratos e condições especiais','Gestão de múltiplos stakeholders','Forte orientação a resultados e TPV'],
+      nao:['Perfil de varejo tradicional','Dificuldade com vendas longas ou B2B complexo'],
+      tpv:'R$ 100k – R$ 500k+'
+    }
+  },
+  {
+    id:4, regiao:'Trianon / Chácara Flora', desc:'Trianon · Chácara Flora · Joaquim Nabuco', total:2992,
+    bairros:[{n:'Trianon',o:1883,s:true},{n:'Chácara Flora',o:602,s:false},{n:'Joaquim Nabuco',o:507,s:false}],
+    com:{
+      principais:['Restaurantes e bistrôs de médio porte','Comércio de rua variado e boutiques','Serviços gerais e escritórios','Clínicas, consultórios e terapeutas','Lojas de conveniência premium','Papelarias e livrarias especializadas','Floriculturas e jardins','Serviços de estética e beleza'],
+      prioridades:['Gastronomia & Bares','Saúde & Terapias','Serviços Gerais','Comércio de Rua'],
+      ticket:'R$ 30k – R$ 60k/mês',
+      perfil:'Hub de transição entre o corredor da Paulista e o eixo residencial do Paraíso. Mix equilibrado de comércio de rua, serviços e gastronomia com potencial de parcelado relevante.',
+      densidade:'Média'
+    },
+    tl:{
+      estilo:'Versátil & Orientado a Volume', icone:'⚡',
+      comp:['Gestão de volume com qualidade','Adaptabilidade a diferentes perfis de sellers','Ritmo acelerado de acompanhamento','Capacidade de criar rotinas disciplinadas de rota','Boa leitura de pipeline e conversão'],
+      nao:['Perfil excessivamente especializado em um único segmento','Dificuldade de gerenciar equipes com sellers de perfis variados'],
+      resumo:'TL com perfil versátil que mantenha o time em ritmo constante. O território exige volume de visitas qualificadas em comércio de rua diversificado.'
+    },
+    exec:{
+      tipo:'Versátil & Ritmado', icone:'⚡',
+      comp:['Alta cadência de visitas e prospecção','Adaptabilidade a diferentes tipos de comércio','Boa comunicação e simpatia natural','Resiliência em rejeição e objeções','Organização de rota e FAST atualizado'],
+      nao:['Baixa energia ou ritmo lento de campo','Dificuldade com territórios mistos e diversificados'],
+      tpv:'R$ 30k – R$ 70k'
+    }
+  },
+  {
+    id:5, regiao:'Berrini / Brooklin', desc:'Berrini · Vila Funchal · Brooklin · Vila Cordeiro', total:3235,
+    bairros:[{n:'Berrini – Vila Funchal',o:1737,s:true},{n:'Brooklin',o:956,s:false},{n:'Vila Cordeiro',o:542,s:false}],
+    com:{
+      principais:['Sedes das maiores empresas do Brasil','Bancos, fintechs e consultorias financeiras','Empresas de tecnologia e softwares','Coworkings e escritórios compartilhados de grande porte','Restaurantes corporativos e fast-fine','Shopping corporativo (WTC, Faria Lima)','Concessionárias premium e rent-a-car','Serviços de TI, RH e facilities'],
+      prioridades:['Corporativo & Sedes','Tecnologia & Fintechs','Consultoria & Financeiro','Serviços B2B'],
+      ticket:'R$ 100k – R$ 600k/mês',
+      perfil:'Principal hub corporativo da regional. Concentração das maiores empresas B2B de SP. Máximo potencial de TPV por seller e maior alinhamento com o perfil Sniper (Exec 3).',
+      densidade:'Muito Alta'
+    },
+    tl:{
+      estilo:'Sniper Especialista & Alta Gestão', icone:'🎯',
+      comp:['Excelência em gestão de carteiras de alto valor','Experiência comprovada em B2B corporativo','Capacidade de desenvolver Snipers (Exec 3)','Gestão de forecast e pipeline de TPV 100k+','Influência e presença executiva sólida'],
+      nao:['Perfil operacional de varejo','Sem experiência em contas estratégicas ou B2B'],
+      resumo:'O TL mais senior e estratégico da regional. Deve ser referência em venda consultiva B2B e especialista em desenvolver o Exec 3. Hub com maior potencial de receita bruta.'
+    },
+    exec:{
+      tipo:'Sniper B2B de Alto Valor', icone:'🎯',
+      comp:['Comunicação corporativa de alto nível','Habilidade de mapear e vender para C-Level','Foco exclusivo em TPV 100k+','Gestão de pipeline de alta complexidade','Negociação com múltiplos decisores'],
+      nao:['Perfil de varejo ou baixo ticket','Dificuldade com ciclos longos de venda'],
+      tpv:'R$ 150k – R$ 600k+'
+    }
+  },
+  {
+    id:6, regiao:'Pinheiros / Jardim Europa', desc:'Pinheiros · Jardim Europa · Faria Lima Oeste', total:2985,
+    bairros:[{n:'Pinheiros',o:1704,s:true},{n:'Jardim Europa',o:1281,s:false}],
+    com:{
+      principais:['Lojas de design e arquitetura','Móveis e decoração de alto padrão','Galerias de arte e ateliês','Restaurantes gastronômicos e contemporâneos','Livrarias, papelarias e artigos criativos','Estúdios de fotografia e agências criativas','Moda autoral e streetwear premium','Serviços de assessoria e comunicação'],
+      prioridades:['Móveis & Decoração','Moda & Lifestyle','Gastronomia Criativa','Design & Serviços Criativos'],
+      ticket:'R$ 40k – R$ 100k/mês',
+      perfil:'Hub criativo e cultural com alto poder aquisitivo. Sellers valorizam experiência, proposta de valor e relacionamento. Parcelado forte em móveis, decoração e moda.',
+      densidade:'Alta'
+    },
+    tl:{
+      estilo:'Criativo & Adaptável', icone:'🎨',
+      comp:['Sensibilidade cultural e criativa','Adaptação a diferentes perfis de sellers criativos','Capacidade de vender valor intangível','Gestão de equipe com autonomia e criatividade','Bom entendimento do universo de pequenas e médias empresas'],
+      nao:['Perfil muito rígido ou processual','Dificuldade de comunicação com empreendedores criativos'],
+      resumo:'TL que entenda o ecossistema criativo de SP. Equipe precisa de autonomia e abordagem consultiva, não transacional. Foco em relacionamento e ticket médio alto.'
+    },
+    exec:{
+      tipo:'Consultivo Criativo', icone:'🎨',
+      comp:['Curiosidade e abertura cultural','Capacidade de criar conexão com empreendedores criativos','Abordagem personalizada e não-genérica','Foco em parcelado em móveis, moda e decoração','Bom senso estético e comunicação visual'],
+      nao:['Abordagem muito padronizada ou robótica','Dificuldade de adaptação a nicho criativo'],
+      tpv:'R$ 50k – R$ 120k'
+    }
+  },
+  {
+    id:7, regiao:'Vila Olímpia / Paraíso', desc:'Vila Olímpia · Paraíso · Ibirapuera Norte', total:2725,
+    bairros:[{n:'Vila Olímpia',o:1693,s:true},{n:'Paraíso',o:1032,s:false}],
+    com:{
+      principais:['Startups e scale-ups de tecnologia','Empresas de SaaS e plataformas digitais','Restaurantes trendy e healthy food','Bares craft e vida noturna','Academias e estúdios de fitness','Coworkings e hubs de inovação','Lojas de eletrônicos e gadgets','Serviços para empresas jovens e em crescimento'],
+      prioridades:['Tech & Startups','Gastronomia Moderna','Fitness & Wellness','Serviços para PMEs'],
+      ticket:'R$ 50k – R$ 150k/mês',
+      perfil:'Ecossistema de startups e empresas jovens em crescimento acelerado. Sellers com perfil digital, alto potencial de TPV e abertura a inovação financeira.',
+      densidade:'Alta'
+    },
+    tl:{
+      estilo:'Dinâmico & Digital', icone:'🚀',
+      comp:['Entende o ecossistema de startups e tech','Agilidade e adaptação ao ritmo acelerado do território','Gestão por dados e indicadores digitais','Capacidade de engajar equipe jovem e ambiciosa','Facilidade com decisores jovens e empreendedores'],
+      nao:['Perfil muito tradicional ou avesso a inovação','Dificuldade com clientes de perfil digital-first'],
+      resumo:'TL dinâmico que acompanhe o ritmo de um território em constante transformação. Precisa dominar a linguagem de startups e engajar equipe de alto desempenho.'
+    },
+    exec:{
+      tipo:'Digital & Ágil', icone:'🚀',
+      comp:['Comunicação direta e objetiva','Conhecimento básico do ecossistema startup e tech','Rapidez na qualificação e fechamento','Alto uso de ferramentas digitais e CRM','Energia e ritmo acelerado de prospecção'],
+      nao:['Perfil lento ou muito formal para o ambiente','Dificuldade com clientes que buscam praticidade acima de tudo'],
+      tpv:'R$ 50k – R$ 150k'
+    }
+  },
+  {
+    id:8, regiao:'Santo Amaro / Bandeirantes', desc:'Santo Amaro · Bandeirantes · Zona Sul Industrial', total:2868,
+    bairros:[{n:'Santo Amaro',o:1618,s:true},{n:'Bandeirantes',o:1250,s:false}],
+    com:{
+      principais:['Distribuidoras e atacadistas de médio porte','Concessionárias e revendas de automóveis','Materiais de construção e ferragens','Indústria leve e galpões comerciais','Varejo tradicional e comércio popular','Supermercados e mercados regionais','Lojas de eletrodomésticos e utilidades','Autopeças e serviços automotivos'],
+      prioridades:['Distribuição & Atacado','Automóveis & Autopeças','Construção Civil','Varejo Tradicional'],
+      ticket:'R$ 50k – R$ 200k/mês',
+      perfil:'Hub de maior volume operacional da regional. Varejo tradicional e distribuição com alto potencial de TPV. Sellers com faturamento relevante, às vezes subestimado pelo mercado financeiro.',
+      densidade:'Alta'
+    },
+    tl:{
+      estilo:'Volume & Resultados', icone:'💪',
+      comp:['Alta orientação a metas e KPIs de conquista','Gestão de volume sem perder qualidade de carteira','Experiência com varejo tradicional e distribuição','Capacidade de manter equipe com ritmo intenso','Disciplina em rota e controle de campo'],
+      nao:['Perfil excessivamente consultivo sem energia de volume','Dificuldade de engajar equipe em território mais operacional'],
+      resumo:'TL pragmático e orientado a resultados. O território exige volume e constância. Equipe precisa de disciplina, ritmo e foco em bater conquistas sem abrir mão de TPV qualificado.'
+    },
+    exec:{
+      tipo:'Volume Orientado & Resiliente', icone:'💪',
+      comp:['Alta resiliência e energia de campo','Ritmo constante de visitas e prospecção','Facilidade com comércio tradicional e atacado','Boa gestão de rota e disciplina operacional','Habilidade de vender para sellers mais conservadores'],
+      nao:['Baixa resiliência ou energia de campo','Dificuldade com sellers mais tradicionais e desconfiados'],
+      tpv:'R$ 50k – R$ 200k'
+    }
+  },
+  {
+    id:9, regiao:'Jardim Paulistano / Vila Madalena', desc:'Jardim Paulistano · Vila Madalena · Clínicas', total:2982,
+    bairros:[{n:'Jardim Paulistano',o:1125,s:false},{n:'Vila Madalena',o:1053,s:false},{n:'Clínicas',o:804,s:false}],
+    com:{
+      principais:['Bares, botequins e vida noturna boêmia','Restaurantes étnicos e bistrôs autorais','Ateliês, galerias e espaços culturais','Hospital das Clínicas e complexo médico','Farmácias e clínicas de especialidade','Livrarias, discos e artigos vintage','Studios de tatuagem e bodyart','Serviços criativos e freelancers'],
+      prioridades:['Saúde & Complexo Médico','Gastronomia Boêmia','Cultura & Arte','Serviços Criativos'],
+      ticket:'R$ 35k – R$ 80k/mês',
+      perfil:'Hub mais diverso da regional: do ambiente boêmio da Vila Madalena ao complexo médico das Clínicas. Exige executivos com altíssima adaptabilidade e inteligência emocional.',
+      densidade:'Média-Alta'
+    },
+    tl:{
+      estilo:'Adaptável & Inteligência Emocional', icone:'🧠',
+      comp:['Altíssima inteligência emocional e empatia','Capacidade de gerir equipe com clientes muito diversos','Habilidade de fazer 1:1 focado e individualizado','Sensibilidade cultural para ambientes bohemians','Entendimento do universo da saúde e medicina'],
+      nao:['Perfil muito padronizado ou inflexível','Dificuldade em gerir diversidade de perfis de sellers'],
+      resumo:'O hub mais desafiador da regional pela diversidade. Precisa de TL com alta maturidade emocional para desenvolver uma equipe que transite entre o Boêmio, o Artístico e o Médico.'
+    },
+    exec:{
+      tipo:'Versátil de Alta IE', icone:'🧠',
+      comp:['Inteligência emocional elevada e adaptabilidade','Facilidade de transitar entre perfis radicalmente diferentes','Curiosidade genuína e respeito pela cultura local','Habilidade de abordagem em saúde e medicina','Criatividade na abordagem e proposta de valor'],
+      nao:['Perfil muito rígido ou com dificuldade cultural','Desconforto em ambientes criativos ou médicos'],
+      tpv:'R$ 40k – R$ 90k'
+    }
+  },
+  {
+    id:10, regiao:'Morumbi / Granja Julieta', desc:'Granja Julieta · Chácara Santo Antônio · Ponte Transamérica', total:3229,
+    bairros:[{n:'Granja Julieta',o:1445,s:true},{n:'Chácara Santo Antônio',o:1013,s:false},{n:'Ponte Transamérica',o:771,s:false}],
+    com:{
+      principais:['Sedes corporativas da Marginal Pinheiros','Shopping Center Morumbi e Market Place','Concessionárias e showrooms de luxo','Imobiliárias e construtoras de alto padrão','Serviços residenciais premium','Restaurantes e clubes privados','Academias e spas exclusivos','Escolas e faculdades de elite'],
+      prioridades:['Corporativo & Sedes Marginais','Auto Luxo & Showrooms','Varejo Premium Shopping','Serviços Residenciais Premium'],
+      ticket:'R$ 60k – R$ 180k/mês',
+      perfil:'Hub de transição entre o eixo corporativo da Marginal e o residencial premium do Morumbi. Alta concentração de sedes e serviços de alto padrão para famílias e empresas.',
+      densidade:'Alta'
+    },
+    tl:{
+      estilo:'Corporativo Relacional & Premium', icone:'🏆',
+      comp:['Presença e postura executiva diferenciada','Capacidade de gerir carteiras de alto valor com relacionamento','Trânsito em ambientes corporativos e premium','Visão estratégica de desenvolvimento de território','Gestão de Sniper com foco em sedes corporativas'],
+      nao:['Perfil operacional sem presença executiva','Dificuldade de se comunicar com perfil premium e corporativo'],
+      resumo:'TL com perfil de alto nível que combine gestão corporativa e relacional. Território com enorme potencial de TPV alto se trabalhado com a abordagem correta.'
+    },
+    exec:{
+      tipo:'Corporativo Relacional Premium', icone:'🏆',
+      comp:['Presença e postura executiva','Conforto em ambientes premium e corporativos','Habilidade de mapear sedes e decisores','Gestão cuidadosa de relacionamentos de alto valor','Foco em soluções financeiras integradas (Crédito + PDV)'],
+      nao:['Perfil pouco sofisticado para o ambiente','Dificuldade de acesso a tomadores de decisão corporativos'],
+      tpv:'R$ 80k – R$ 200k+'
+    }
+  }
+];
+
+// ── MAP POSITIONS ─────────────────────────────────────────────────────────
+const MAP_POS = [
+  {id:1, x:55, y:8,  w:23, h:17},  // Pamplona/Jardins — Paulista east
+  {id:4, x:55, y:27, w:23, h:17},  // Trianon — Paulista center
+  {id:9, x:10, y:8,  w:22, h:17},  // Jardim Paulistano/Vila Madalena
+  {id:6, x:10, y:27, w:22, h:17},  // Pinheiros
+  {id:3, x:79, y:8,  w:20, h:17},  // Itaim Bibi
+  {id:7, x:79, y:27, w:20, h:17},  // Vila Olímpia/Paraíso
+  {id:5, x:79, y:46, w:20, h:17},  // Berrini/Brooklin
+  {id:2, x:55, y:46, w:23, h:17},  // Moema
+  {id:10,x:10, y:46, w:22, h:17},  // Morumbi/Granja Julieta
+  {id:8, x:10, y:65, w:44, h:17},  // Santo Amaro/Bandeirantes
+];
+
+// ── STATE ──────────────────────────────────────────────────────────────────
+let selectedId = 1;
+
+// ── UTILS ──────────────────────────────────────────────────────────────────
+function cor(id){return CORES[id-1];}
+function dev(total){const d=total-META,p=((d/META)*100).toFixed(1);return{d,p,color:Math.abs(d)<150?'var(--vd)':Math.abs(d)<350?'var(--am)':'var(--verm)'};}
+function fmt(n){return n.toLocaleString('pt-BR');}
+function calcRotas(hub){
+  const meta=Math.round(hub.total/9);
+  const rows=[];let rn=1;
+  hub.bairros.forEach(b=>{
+    const n=Math.max(1,Math.round(b.o/meta));
+    const opp=Math.round(b.o/n);
+    for(let i=0;i<n;i++){
+      const sfx=['A','B','C','D','E','F','G','H'][i];
+      rows.push({id:`R${String(rn).padStart(2,'0')}`,nome:n>1?`${b.n} (${sfx})`:b.n,opp,split:b.s&&n>1});
+      rn++;
+    }
+  });
+  return{meta,rows};
+}
+
+// ── RENDER FUNCTIONS ──────────────────────────────────────────────────────
+function renderHubList(){
+  const el=document.getElementById('hub-list');
+  el.innerHTML=HUBS.map(h=>{
+    const c=cor(h.id),dv=dev(h.total);
+    const w=Math.round((h.total/3235)*100);
+    const active=h.id===selectedId?'active':'';
+    return `<div class="hub-list-item ${active}" style="border-color:${h.id===selectedId?c:'var(--border)'};" onclick="selectHub(${h.id})">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <div style="display:flex;align-items:center;gap:7px">
+          <div style="width:20px;height:20px;border-radius:3px;background:${c};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#000;flex-shrink:0">${h.id}</div>
+          <span style="font-size:11px;font-weight:700;color:var(--text)">${h.regiao}</span>
+        </div>
+        <span style="font-size:13px;font-weight:900;color:${c}">${fmt(h.total)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-bottom:4px">
+        <span>${h.bairros.length} bairros · rota ~${Math.round(h.total/9)}</span>
+        <span style="color:${dv.color}">${dv.d>0?'+':''}${dv.p}%</span>
+      </div>
+      <div class="mini-bar-bg"><div class="mini-bar-fill" style="width:${w}%;background:${c}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function renderPanel(hub){
+  const c=cor(hub.id),dv=dev(hub.total);
+  const {meta,rows}=calcRotas(hub);
+  const maxOpp=Math.max(...hub.bairros.map(b=>b.o));
+
+  return `
+  <div class="hub-panel" style="border-top:3px solid ${c}">
+    <!-- Header -->
+    <div class="hub-panel-header" style="background:${c}10">
+      <div class="hub-panel-header-top">
+        <div class="hub-name-block">
+          <div class="hub-num" style="background:${c}">${hub.id}</div>
+          <div>
+            <div class="hub-title">HUB ${hub.id}</div>
+            <div class="hub-subtitle" style="color:${c}">${hub.regiao}</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px">${hub.desc}</div>
+          </div>
+        </div>
+        <div class="hub-kpis">
+          ${[
+            {l:'Total',v:fmt(hub.total),c},
+            {l:'vs Meta',v:(dv.d>0?'+':'')+dv.p+'%',c:dv.color},
+            {l:'Meta/Rota',v:meta.toString(),c:'var(--cel)'},
+            {l:'Bairros',v:hub.bairros.length,c:'var(--muted)'},
+          ].map(k=>`<div class="hub-kpi"><div class="hub-kpi-v" style="color:${k.c}">${k.v}</div><div class="hub-kpi-l">${k.l}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- Body: 3 cols -->
+    <div class="hub-body">
+
+      <!-- COL 1: Bairros + Comércios -->
+      <div class="hub-col">
+        <div class="col-title">📍 Bairros do HUB</div>
+        ${hub.bairros.map(b=>{
+          const n=Math.max(1,Math.round(b.o/meta));
+          const w=Math.round((b.o/maxOpp)*100);
+          return `<div class="bairro-row">
+            <div class="bairro-name-row">
+              <div class="bairro-name">
+                ${b.s?`<span class="split-tag" style="background:${c}25;color:${c}">÷${n}</span>`:''}
+                ${b.n}
+              </div>
+              <span class="bairro-opp" style="color:${c}">${fmt(b.o)}</span>
+            </div>
+            <div class="bairro-bar-row">
+              <div class="mini-bar-bg" style="height:5px">
+                <div class="mini-bar-fill" style="width:${w}%;background:${b.s?'var(--am)':c}"></div>
+              </div>
+              <span style="font-size:9px;color:var(--muted);white-space:nowrap">${((b.o/hub.total)*100).toFixed(1)}%</span>
+            </div>
+            ${b.s?`<div class="split-note" style="color:var(--am)">⚡ Subdivisão interna — ${n} rotas ~${Math.round(b.o/n)} opp cada</div>`:''}
+          </div>`;
+        }).join('')}
+
+        <div style="margin-top:12px">
+          <div class="col-title">🏪 Principais Comércios</div>
+          ${hub.com.principais.map(p=>`<div style="font-size:10px;color:var(--text);padding:2px 0;display:flex;align-items:flex-start;gap:5px"><span style="color:${c};flex-shrink:0">•</span>${p}</div>`).join('')}
+        </div>
+
+        <div style="margin-top:10px">
+          <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Segmentos Prioritários</div>
+          <div class="tag-list">
+            ${hub.com.prioridades.map(p=>`<span class="tag prio" style="background:${c}18;color:${c};border-color:${c}40">${p}</span>`).join('')}
+          </div>
+        </div>
+
+        <div style="margin-top:8px">
+          <div class="info-block">
+            <div class="info-label">Perfil do Território</div>
+            <div class="info-text">${hub.com.perfil}</div>
+          </div>
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px">
+            <span class="ticket-badge">💰 ${hub.com.ticket}</span>
+            <span class="densidade-badge" style="background:${c}18;color:${c};border:1px solid ${c}40">📊 Densidade: ${hub.com.densidade}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- COL 2: Perfis TL e Executivo -->
+      <div class="hub-col">
+        <!-- TL -->
+        <div class="col-title">👔 Perfil Ideal do TL</div>
+        <div class="perfil-card" style="border:1px solid ${c}25">
+          <div class="perfil-type">
+            <span class="perfil-type-icon">${hub.tl.icone}</span>
+            <div>
+              <div class="perfil-type-label" style="color:${c}">${hub.tl.estilo}</div>
+              <div style="font-size:9px;color:var(--muted)">Estilo de liderança recomendado</div>
+            </div>
+          </div>
+          <ul class="perfil-list">
+            ${hub.tl.comp.map(c2=>`<li>${c2}</li>`).join('')}
+          </ul>
+          <div class="no-fit">
+            <div class="no-fit-label">⚠ Não compatível</div>
+            ${hub.tl.nao.map(n=>`<div style="font-size:10px;color:var(--muted);padding:1px 0">· ${n}</div>`).join('')}
+          </div>
+        </div>
+        <div class="perfil-resumo" style="border-color:${c}">${hub.tl.resumo}</div>
+
+        <!-- Exec -->
+        <div class="col-title" style="margin-top:14px">⚡ Perfil Ideal do Executivo</div>
+        <div class="perfil-card" style="border:1px solid ${c}25">
+          <div class="perfil-type">
+            <span class="perfil-type-icon">${hub.exec.icone}</span>
+            <div>
+              <div class="perfil-type-label" style="color:${c}">${hub.exec.tipo}</div>
+              <div style="font-size:9px;color:var(--muted)">Competência central esperada</div>
+            </div>
+          </div>
+          <ul class="perfil-list">
+            ${hub.exec.comp.map(c2=>`<li>${c2}</li>`).join('')}
+          </ul>
+          <div class="no-fit">
+            <div class="no-fit-label">⚠ Não compatível</div>
+            ${hub.exec.nao.map(n=>`<div style="font-size:10px;color:var(--muted);padding:1px 0">· ${n}</div>`).join('')}
+          </div>
+          <span class="tpv-alvo">🎯 TPV Alvo: ${hub.exec.tpv}</span>
+        </div>
+      </div>
+
+      <!-- COL 3: 9 Rotas + Sniper -->
+      <div class="hub-col">
+        <div class="col-title" style="display:flex;justify-content:space-between">
+          <span>🗺 9 Rotas — Exec 1/2</span>
+          <span style="font-size:9px;color:var(--muted)">meta: ${meta}</span>
+        </div>
+        ${rows.map(r=>{
+          const ratio=r.opp/meta;
+          const bc=ratio>1.2?'var(--am)':ratio<0.7?'var(--muted)':'var(--vd)';
+          return `<div class="rota-row ${r.split?'split-rota':''}">
+            <span class="rota-id" style="background:${c}20;color:${c}">${r.id}</span>
+            <span class="rota-bairro">${r.nome}</span>
+            <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
+              <div style="width:28px;height:3px;background:#1a2235;border-radius:2px;overflow:hidden">
+                <div style="width:${Math.min(100,ratio*70)}%;height:100%;background:${bc}"></div>
+              </div>
+              <span class="rota-opp" style="color:${bc};min-width:32px;text-align:right">${fmt(r.opp)}</span>
+            </div>
+          </div>`;
+        }).join('')}
+
+        <div class="sniper-bar">
+          <span style="font-size:18px">🎯</span>
+          <div>
+            <div style="font-size:11px;font-weight:800;color:var(--am)">EXEC 3 — SNIPER</div>
+            <div style="font-size:10px;color:var(--muted)">Cobre todo o HUB · ${fmt(hub.total)} opp · sem rota fixa</div>
+            <div style="font-size:10px;color:var(--cel);margin-top:2px">TPV alvo: ${hub.exec.tpv}</div>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;background:#0a0d14;border-radius:6px;padding:8px 10px;border:1px solid var(--faint)">
+          <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px">Legenda das Rotas</div>
+          <div style="font-size:9px;color:var(--text);display:flex;flex-direction:column;gap:3px">
+            <span><span style="color:var(--vd)">■</span> Dentro da meta (±20%)</span>
+            <span><span style="color:var(--am)">■</span> Acima de 120% da meta</span>
+            <span><span style="color:var(--muted)">■</span> Abaixo de 70% da meta</span>
+            <span style="color:var(--am);margin-top:3px">⚡ = bairro subdivido internamente</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderCompareBars(){
+  const el=document.getElementById('compare-bars');
+  el.innerHTML=HUBS.map(h=>{
+    const c=cor(h.id),dv=dev(h.total);
+    const w=Math.round((h.total/3235)*100);
+    const mw=Math.round((META/3235)*100);
+    return `<div class="compare-row">
+      <div class="compare-label">
+        <div style="display:flex;align-items:center;gap:7px">
+          <div style="width:16px;height:16px;border-radius:3px;background:${c};display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#000">${h.id}</div>
+          <span style="font-size:11px;font-weight:700">${h.regiao}</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <span style="font-size:12px;font-weight:800;color:${c}">${fmt(h.total)}</span>
+          <span style="font-size:10px;color:${dv.color};font-weight:700;min-width:48px">${dv.d>0?'+':''}${dv.p}%</span>
+          <span style="font-size:10px;color:var(--muted)">${h.bairros.length} bairros</span>
+        </div>
+      </div>
+      <div class="compare-bar-bg">
+        <div class="compare-meta-line" style="left:${mw}%"></div>
+        <div class="compare-bar-fill" style="width:${w}%;background:linear-gradient(90deg,${c}cc,${c}44)"></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderBairrosGrid(){
+  const el=document.getElementById('bairros-all-grid');
+  el.innerHTML=HUBS.flatMap(h=>h.bairros.map(b=>{
+    const c=cor(h.id);
+    return `<div class="bairro-all-card" style="background:${c}10;border-color:${c};border-left-color:${c}" onclick="selectHub(${h.id});switchTabById('detalhe')">
+      <div style="font-size:10px;font-weight:700;color:var(--text)">${b.n}</div>
+      <div style="display:flex;justify-content:space-between;margin-top:3px">
+        <span style="font-size:9px;color:${c};font-weight:700">HUB ${h.id}</span>
+        <span style="font-size:10px;font-weight:800;color:var(--muted)">${fmt(b.o)}</span>
+      </div>
+      ${b.s?`<span style="font-size:8px;color:var(--am)">⚡ subdivisão</span>`:''}
+    </div>`;
+  })).join('');
+}
+
+function renderMap(){
+  const svg=document.getElementById('mapa-svg');
+  svg.innerHTML=`
+    <defs>
+      <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#1a2035" stroke-width="0.3"/>
+      </pattern>
+    </defs>
+    <rect width="100" height="92" fill="url(#grid)"/>
+    ${MAP_POS.map(p=>{
+      const h=HUBS.find(x=>x.id===p.id);
+      const c=cor(p.id);
+      const sel=p.id===selectedId;
+      return `<g style="cursor:pointer" onclick="selectHub(${p.id});switchTabById('detalhe')">
+        <rect x="${p.x+.4}" y="${p.y+.4}" width="${p.w-.8}" height="${p.h-.8}"
+          fill="${c}" fill-opacity="${sel?.35:.14}" stroke="${c}" stroke-width="${sel?1.8:.7}" rx="1.5"/>
+        <text x="${p.x+p.w/2}" y="${p.y+5.5}" text-anchor="middle" font-size="3.2" fill="${c}" font-weight="700" font-family="Arial">HUB ${p.id}</text>
+        <text x="${p.x+p.w/2}" y="${p.y+9}" text-anchor="middle" font-size="2.2" fill="${c}" opacity=".85" font-family="Arial">${h.regiao.split(' / ')[0]}</text>
+        <text x="${p.x+p.w/2}" y="${p.y+13}" text-anchor="middle" font-size="2.8" fill="${c}" font-weight="800" font-family="Arial">${fmt(h.total)}</text>
+        ${sel?`<rect x="${p.x+.4}" y="${p.y+.4}" width="${p.w-.8}" height="${p.h-.8}" fill="none" stroke="${c}" stroke-width="2.5" rx="1.5"/>`:''}
+      </g>`;
+    }).join('')}
+    <text x="97" y="5.5" font-size="4" fill="#333" text-anchor="middle" font-family="Arial">N</text>
+    <line x1="97" y1="6.5" x2="97" y2="11" stroke="#333" stroke-width=".5"/>
+  `;
+  document.getElementById('mapa-detail').innerHTML=renderPanel(HUBS.find(h=>h.id===selectedId));
+}
+
+function renderFooter(){
+  document.getElementById('footer-hubs').innerHTML=
+    HUBS.map(h=>`<span style="color:${cor(h.id)}">H${h.id}:${fmt(h.total)}</span>`).join(' · ');
+}
+
+// ── SELECT ─────────────────────────────────────────────────────────────────
+function selectHub(id){
+  selectedId=id;
+  renderHubList();
+  document.getElementById('hub-panel').innerHTML=renderPanel(HUBS.find(h=>h.id===id));
+  document.getElementById('mapa-detail').innerHTML=renderPanel(HUBS.find(h=>h.id===id));
+  renderMap();
+}
+
+// ── TABS ───────────────────────────────────────────────────────────────────
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+}
+function switchTabById(id){
+  document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  document.querySelector(`[onclick="switchTab('${id}',this)"]`)?.classList.add('active');
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+renderHubList();
+document.getElementById('hub-panel').innerHTML=renderPanel(HUBS[0]);
+renderCompareBars();
+renderBairrosGrid();
+renderMap();
+renderFooter();
+</script>
+</body>
+</html>
